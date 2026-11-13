@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MinuEsimeneApp.csproj">
+    <Deploy />
+  </Project>
+</Solution>
