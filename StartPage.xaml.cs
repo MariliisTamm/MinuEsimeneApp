@@ -3,8 +3,8 @@ namespace MinuEsimeneApp;
 public partial class StartPage : ContentPage
 {
 	VerticalStackLayout vst;
-	public List<ContentPage> Lehed = new List<ContentPage>() { new MainPage(), new TextPage(), new FigurePage(), new ValgusfoorPage(), new AbsoluutPage(), new ValikudPage(), new LiuguridPage(), new LumememmPage() };
-	public List<string> LeheNimed = new List<string>() { "MainPage", "TextPage", "FigurePage", "ValgusfoorPage", "AbsoluutPage", "ValikudPage", "LiuguridPage", "LumememmPage" };
+	public List<ContentPage> Lehed = new List<ContentPage>() { new MainPage(), new TextPage(), new FigurePage(), new ValgusfoorPage(), new AbsoluutPage(), new ValikudPage(), new LiuguridPage(), new LumememmPage(), new TreePage(), new KuuskPage() };
+	public List<string> LeheNimed = new List<string>() { "MainPage", "TextPage", "FigurePage", "ValgusfoorPage", "AbsoluutPage", "ValikudPage", "LiuguridPage", "LumememmPage", "TreePage", "KuuskPage" };
 	public StartPage()
 	{
 		//InitializeComponent();

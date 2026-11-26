@@ -79,6 +79,9 @@
 	  <MauiXaml Update="FigurePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="KuuskPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="LiuguridPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

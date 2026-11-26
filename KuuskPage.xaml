@@ -1,0 +1,80 @@
+<ContentPage xmlns="http://microsoft.com"
+             xmlns:x="http://microsoft.com"
+             x:Class="SinuProjektiNimi.KuuskPage"
+             x:Name="leht"
+             BackgroundColor="LightSkyBlue"
+             Title="Jõulukuusk">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="10">
+
+            <!-- Kuuse ala (alguses külili ja vasakul ekraani servas) -->
+            <AbsoluteLayout x:Name="kuuseKonteiner"
+                            WidthRequest="200"
+                            HeightRequest="260"
+                            HorizontalOptions="Center"
+                            Rotation="90"
+                            TranslationX="-250">
+
+                <!-- 1. Jalg ja tüvi -->
+                <BoxView Color="Red" AbsoluteLayout.LayoutBounds="65, 240, 70, 15" />
+                <BoxView Color="SaddleBrown" AbsoluteLayout.LayoutBounds="85, 210, 30, 30" />
+
+                <!-- 2. Okstik (3 rohelist kolmnurka) -->
+                <Polygon Points="100,110 20,210 180,210" Fill="ForestGreen" />
+                <Polygon Points="100,70 35,155 165,155" Fill="Green" />
+                <Polygon Points="100,30 50,100 150,100" Fill="SeaGreen" />
+
+                <!-- 3. Täht tipus (alguses peidetud) -->
+                <Label x:Name="taht" Text="⭐" FontSize="32" IsVisible="False" Opacity="0"
+                       AbsoluteLayout.LayoutBounds="82, 2, 40, 40" />
+
+                <!-- 4. Jõulupallid (5 tk, alguses peidetud) -->
+                <Ellipse x:Name="pall1" Fill="Red" IsVisible="False" Opacity="0" AbsoluteLayout.LayoutBounds="92, 75, 16, 16" />
+                <Ellipse x:Name="pall2" Fill="Blue" IsVisible="False" Opacity="0" AbsoluteLayout.LayoutBounds="70, 125, 16, 16" />
+                <Ellipse x:Name="pall3" Fill="Gold" IsVisible="False" Opacity="0" AbsoluteLayout.LayoutBounds="115, 130, 16, 16" />
+                <Ellipse x:Name="pall4" Fill="Purple" IsVisible="False" Opacity="0" AbsoluteLayout.LayoutBounds="55, 180, 16, 16" />
+                <Ellipse x:Name="pall5" Fill="Orange" IsVisible="False" Opacity="0" AbsoluteLayout.LayoutBounds="130, 185, 16, 16" />
+
+                <!-- 5. Tuled (6 väikest kollast täppi, alguses peidetud) -->
+                <Ellipse x:Name="tuli1" Fill="Yellow" IsVisible="False" Opacity="0" AbsoluteLayout.LayoutBounds="85, 90, 10, 10" />
+                <Ellipse x:Name="tuli2" Fill="Yellow" IsVisible="False" Opacity="0" AbsoluteLayout.LayoutBounds="110, 85, 10, 10" />
+                <Ellipse x:Name="tuli3" Fill="Yellow" IsVisible="False" Opacity="0" AbsoluteLayout.LayoutBounds="95, 115, 10, 10" />
+                <Ellipse x:Name="tuli4" Fill="Yellow" IsVisible="False" Opacity="0" AbsoluteLayout.LayoutBounds="65, 145, 10, 10" />
+                <Ellipse x:Name="tuli5" Fill="Yellow" IsVisible="False" Opacity="0" AbsoluteLayout.LayoutBounds="95, 175, 10, 10" />
+                <Ellipse x:Name="tuli6" Fill="Yellow" IsVisible="False" Opacity="0" AbsoluteLayout.LayoutBounds="115, 195, 10, 10" />
+            </AbsoluteLayout>
+
+            <!-- Info tekst -->
+            <Label x:Name="infoLabel" Text="Vali tegevus!" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+
+            <!-- Juhtpaneel -->
+            <Picker x:Name="tegevusPicker" Title="Vali tegevus">
+                <Picker.Items>
+                    <x:String>Pane püsti</x:String>
+                    <x:String>Ehi</x:String>
+                    <x:String>Süüta tuled</x:String>
+                    <x:String>Vii ära</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Button Text="Käivita" Clicked="OnActionClicked" />
+
+            <!-- Slider tulede heleduseks -->
+            <Label Text="Tulede heledus:" />
+            <Slider Minimum="0" Maximum="1" Value="1" ValueChanged="OnSliderChanged" />
+
+            <!-- Stepper kiiruseks -->
+            <Label x:Name="kiirusLabel" Text="Kiirus: 800 ms" />
+            <Stepper x:Name="kiirusStepper" Minimum="500" Maximum="2000" Increment="250" Value="800" ValueChanged="OnStepperChanged" />
+
+            <!-- Kuupäev ja kellaaeg -->
+            <Label Text="Kuupäev:" />
+            <DatePicker x:Name="kuupaevPicker" />
+
+            <Label Text="Kellaaeg:" />
+            <TimePicker x:Name="kellaaegPicker" Time="12:00:00" PropertyChanged="OnTimeChanged" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

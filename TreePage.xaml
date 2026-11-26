@@ -1,9 +1,63 @@
-<ContentPage x:Class="MinuEsimeneApp.TreePage"
-             Title="TreePage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+<ContentPage xmlns="http://microsoft.com"
+             xmlns:x="http://microsoft.com"
+             x:Class="SinuProjektiNimi.TreePage"
+             x:Name="leht"
+             BackgroundColor="LightSkyBlue"
+             Title="Puu elutsükkel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+
+            <!-- Puu joonistamise ala -->
+            <AbsoluteLayout HeightRequest="260">
+
+                <!-- Puutüvi -->
+                <BoxView x:Name="tuvi"
+                         Color="SaddleBrown"
+                         AbsoluteLayout.LayoutBounds="0.5, 130, 35, 110"
+                         AbsoluteLayout.LayoutFlags="XProportional" />
+
+                <!-- Lehestik -->
+                <Ellipse x:Name="lehed"
+                         Fill="ForestGreen"
+                         AbsoluteLayout.LayoutBounds="0.5, 20, 140, 140"
+                         AbsoluteLayout.LayoutFlags="XProportional" />
+            </AbsoluteLayout>
+
+            <!-- Info ja veateated -->
+            <Label x:Name="infoLabel"
+                   Text="Vali tegevus!"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <!-- Tegevuse valik -->
+            <Picker x:Name="tegevusPicker" Title="Vali tegevus">
+                <Picker.Items>
+                    <x:String>Kasva</x:String>
+                    <x:String>Õitse</x:String>
+                    <x:String>Värise</x:String>
+                    <x:String>Langeta</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Button Text="Käivita" Clicked="OnActionClicked" />
+
+            <!-- Lehtede läbipaistvus (sügis) -->
+            <Label Text="Lehtede läbipaistvus (sügis):" />
+            <Slider Minimum="0" Maximum="1" Value="1" ValueChanged="OnSliderChanged" />
+
+            <!-- Animatsiooni kiirus -->
+            <Label x:Name="kiirusLabel" Text="Kiirus: 1000 ms" />
+            <Stepper x:Name="kiirusStepper" Minimum="500" Maximum="2000" Increment="250" Value="1000" ValueChanged="OnStepperChanged" />
+
+            <!-- Kuupäev ja kellaaeg -->
+            <Label Text="Vali kuupäev (aastaaeg):" />
+            <DatePicker x:Name="kuupaevPicker" DateSelected="OnDateSelected" />
+
+            <Label Text="Vali kellaaeg:" />
+            <TimePicker x:Name="kellaaegPicker" Time="12:00:00" />
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
