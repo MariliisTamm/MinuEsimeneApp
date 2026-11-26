@@ -6,7 +6,7 @@ public partial class TextPage : ContentPage
 	Editor editor;
 	HorizontalStackLayout hst; // horisontaalne on nuppude jaoks
 	VerticalStackLayout vst;  // verikaalne on lehe sisu jaoks
-	List<string> nupud = new List<string>() { "Tagasi", "Avalehele", "Edasi", "Räägi" };
+	List<string> nupud = new List<string>() { "Tagasi", "Avalehele", "Edasi", "Rï¿½ï¿½gi" };
 	public TextPage()
 	{
 		lbl = new Label
@@ -83,12 +83,12 @@ public partial class TextPage : ContentPage
 		{
 			Volume = 1.0f,
 			Pitch = 1.0f,
-			Locale = locales.FirstOrDefault(l => l.Language.StartsWith("et")) //võtab esimese saaadaoleva keele
+			Locale = locales.FirstOrDefault(l => l.Language.StartsWith("et")) //vï¿½tab esimese saaadaoleva keele
 		};
 		var tekst = editor.Text;
 		if(string.IsNullOrWhiteSpace(tekst))
 		{
-			await DisplayAlertAsync("Hoiatus", "Tekst on tühi", "ok");
+			await DisplayAlertAsync("Hoiatus", "Tekst on tï¿½hi", "ok");
 			return;
 		}
 		try
@@ -98,7 +98,7 @@ public partial class TextPage : ContentPage
 		}
 		catch (Exception ex)
 		{
-			await DisplayAlertAsync("Viga", $"Teksti kõneks muutmine ebaõnnestus: {ex.Message}", "OK");
+			await DisplayAlertAsync("Viga", $"Teksti kï¿½neks muutmine ebaï¿½nnestus: {ex.Message}", "OK");
 		}
 	}
 }
