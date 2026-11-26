@@ -2,7 +2,7 @@ using Microsoft.Maui.Layouts;
 
 namespace MinuEsimeneApp;
 
-public partial class AbsoluutPage : ContentPage
+public class AbsoluutPage : ContentPage
 {
     AbsoluteLayout abs;
     BoxView pall;

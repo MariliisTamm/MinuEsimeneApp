@@ -1,104 +1,95 @@
 namespace MinuEsimeneApp;
 
-public partial class TextPage : ContentPage
+public class TextPage : ContentPage
 {
-	Label lbl;
-	Editor editor;
-	HorizontalStackLayout hst; // horisontaalne on nuppude jaoks
-	VerticalStackLayout vst;  // verikaalne on lehe sisu jaoks
-	List<string> nupud = new List<string>() { "Tagasi", "Avalehele", "Edasi", "R��gi" };
-	public TextPage()
-	{
-		lbl = new Label
-		{
-			Text = "see on tekstileht",
-			FontSize = 30,
-			TextColor = Colors.Black,
-			HorizontalOptions = LayoutOptions.Center
-		};
-		editor = new Editor
-		{
-			Placeholder = "Sisesta siia tekst",
-			AutoSize = EditorAutoSizeOption.TextChanges,
-			BackgroundColor = Colors.LightCoral,
-			TextColor = Colors.Black,
-			FontSize = 20,
-			Keyboard = Keyboard.Chat
-		};
-		editor.TextChanged += (sender, e) =>
-		{
-			lbl.Text = editor.Text;
-		};
-		hst = new HorizontalStackLayout { Spacing = 10 };
+    Label pealkiri;
+    Editor editor;
+    Label info;
 
-		for (int i = 0; i < nupud.Count; i++)
-		{
-			Button nupp = new Button
-			{
-				Text = nupud[i],
-				FontSize = 40,
-				BackgroundColor = Colors.LightCoral,
-				TextColor = Colors.Black,
-				FontAttributes = FontAttributes.Bold,
-				CornerRadius = 30,
-				HeightRequest = 100,
-				ZIndex = i
-			};
-			hst.Children.Add(nupp);
-            nupp.Clicked += Nupp_Clicked;
-		}
-		vst = new VerticalStackLayout
-		{
-			Padding = 20,
-			Spacing = 10,
-			Children = {lbl, editor, hst}
-		};
-		Content = vst;
-	}
-
-    private void Nupp_Clicked(object? sender, EventArgs e)
+    public TextPage()
     {
-        Button nupp = sender as Button;
-		if (nupp.ZIndex==0)
-		{
-			Navigation.PopAsync(); //Tagasi eelmisele lehele
-		}
-		else if (nupp.ZIndex==1)
-		{
-			Navigation.PopToRootAsync();//Tagasi avalehele
-		}
-		else if (nupp.ZIndex==2)
-		{
-			Navigation.PushAsync(new FigurePage());
-		}
-		else if (nupp.ZIndex==3)
-		{
-			Raagi(sender, e);
-		}
+        Title = "Tekst";
+
+        pealkiri = new Label
+        {
+            Text = "Pealkiri",
+            FontSize = 32,
+            FontAttributes = FontAttributes.Bold,
+            HorizontalOptions = LayoutOptions.Center
+        };
+
+        editor = new Editor
+        {
+            Placeholder = "Sisesta tekst...",
+            PlaceholderColor = Colors.Red,
+            FontSize = 18,
+            AutoSize = EditorAutoSizeOption.TextChanges,   // kasvab koos tekstiga
+            Keyboard = Keyboard.Text
+        };
+        // TextChanged käivitub iga tähe järel. e.NewTextValue = uus tekst.
+        editor.TextChanged += (sender, e) =>
+        {
+            if (string.IsNullOrEmpty(e.NewTextValue))
+                pealkiri.Text = "Pealkiri";
+            else
+                pealkiri.Text = e.NewTextValue;
+        };
+
+        Button raagiNupp = new Button
+        {
+            Text = "🔊 Räägi",
+            FontSize = 20,
+            BackgroundColor = Colors.BlueViolet,
+            TextColor = Colors.White,
+            CornerRadius = 10
+        };
+        raagiNupp.Clicked += Raagi_Clicked;
+
+        info = new Label { FontSize = 13, TextColor = Colors.Gray, HorizontalOptions = LayoutOptions.Center };
+
+        Content = new ScrollView
+        {
+            Content = new VerticalStackLayout
+            {
+                Padding = 20,
+                Spacing = 15,
+                Children = { pealkiri, editor, raagiNupp, info, StartPage.LooNavigatsioon(Navigation, 1) }
+            }
+        };
     }
-	private async void Raagi(object? sender, EventArgs e)
-	{
-		IEnumerable<Locale> locales = await TextToSpeech.Default.GetLocalesAsync();
-		SpeechOptions options = new SpeechOptions()
-		{
-			Volume = 1.0f,
-			Pitch = 1.0f,
-			Locale = locales.FirstOrDefault(l => l.Language.StartsWith("et")) //v�tab esimese saaadaoleva keele
-		};
-		var tekst = editor.Text;
-		if(string.IsNullOrWhiteSpace(tekst))
-		{
-			await DisplayAlertAsync("Hoiatus", "Tekst on t�hi", "ok");
-			return;
-		}
-		try
-		{
-			await TextToSpeech.Default.SpeakAsync(tekst, options);
-		
-		}
-		catch (Exception ex)
-		{
-			await DisplayAlertAsync("Viga", $"Teksti k�neks muutmine eba�nnestus: {ex.Message}", "OK");
-		}
-	}
+
+    private async void Raagi_Clicked(object? sender, EventArgs e)
+    {
+        string tekst = editor.Text;
+        if (string.IsNullOrWhiteSpace(tekst))
+        {
+            await DisplayAlertAsync("Hoiatus", "Kirjuta enne midagi!", "OK");
+            return;
+        }
+
+        // Otsime eesti keele häält. Language on "et" (mitte "et-EE").
+        IEnumerable<Locale> keeled = await TextToSpeech.Default.GetLocalesAsync();
+        Locale? eesti = keeled.FirstOrDefault(l => l.Language.StartsWith("et"));
+
+        if (eesti == null)
+            info.Text = "Eesti häält ei leitud – loen vaikimisi häälega.";
+        else
+            info.Text = "Loen eesti keeles.";
+
+        SpeechOptions seaded = new SpeechOptions
+        {
+            Volume = 1.0f,   // 0.0 – 1.0
+            Pitch = 1.0f,    // 0.0 – 2.0
+            Locale = eesti   // null = telefoni vaikimisi hääl
+        };
+
+        try
+        {
+            await TextToSpeech.Default.SpeakAsync(tekst, seaded);
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync("Viga", "Ettelugemine ebaõnnestus: " + ex.Message, "OK");
+        }
+    }
 }

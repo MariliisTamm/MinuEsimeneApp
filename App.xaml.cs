@@ -1,6 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-
-namespace MinuEsimeneApp
+﻿namespace MinuEsimeneApp
 {
     public partial class App : Application
     {
